@@ -1,6 +1,8 @@
 <?php
 class Direccion{
-    public $ciudad;
+    public function __construct(public string $ciudad)
+    {
+    }
 
 }
 
@@ -22,12 +24,12 @@ class Ficha{
 function mudar(Ficha $ficha, string $ciudad):void{
     $ficha->direccion->ciudad = $ciudad;
 }
- function copiaEn(Ficha $ficha, string $ciudad):Ficha{
+function copiaEn(Ficha $ficha, string $ciudad):Ficha{
     $copia = clone $ficha;
     $copia->direccion->ciudad = $ciudad;
     return $copia;
 
- }
+}
 
  class Testigo{
     public function __destruct(){
