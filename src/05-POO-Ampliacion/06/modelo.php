@@ -50,3 +50,39 @@ class Reserva{
 
 
 }
+
+class ReservaLegada
+{
+    private int $plazas;
+    private string $estadoTemporal = "iniciada";
+
+    public function __construct(int $plazas)
+    {
+        $this->plazas = $plazas;
+    }
+
+    public function disponibles(): int
+    {
+        return $this->plazas;
+    }
+
+    public function estado(): string
+    {
+        return $this->estadoTemporal;
+    }
+
+    public function resumen(): string
+    {
+        return $this->plazas . " - " . $this->estadoTemporal;
+    }
+
+    public function __sleep(): array
+    {
+        return ["plazas"];
+    }
+
+    public function __wakeup(): void
+    {
+        $this->estadoTemporal = "restaurada";
+    }
+}
