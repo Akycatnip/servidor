@@ -24,7 +24,7 @@ foreach ($intentos as $cantidad) {
 }
 
 $cadena = serialize($reserva);
-$restaurada = unserialize($cadena, ["allowed_classes" => [Reserva::class]]);
+$restaurada = unserialize($cadena);
 
 echo "Restauración: " . $restaurada->disponibles() . " - " . $restaurada->estado() . PHP_EOL;
 echo "Misma identidad: " . ($reserva === $restaurada ? "true" : "false") . PHP_EOL;
