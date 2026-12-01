@@ -14,7 +14,6 @@ class Registro
         if (!is_string($valor) || trim($valor) === "") {
             throw new InvalidArgumentException("El valor debe ser una cadena no vacía");
         }
-
         $this->datos[$nombre] = trim($valor);
     }
 
@@ -69,8 +68,9 @@ class Registro
 
 
 
-    //que puedas utilizar el objeto como si fuera una funcion
+
     //leer una clave
+    //que puedas utilizar el objeto como si fuera una funcion
     public function __invoke(string $clave): mixed
     {
         return $this->datos[$clave] ?? null;
